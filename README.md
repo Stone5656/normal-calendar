@@ -115,7 +115,7 @@ CIと同じLinux環境でPlaywrightのOS依存関係が必要な場合は `mise 
 
 `mise run check` は lint/format 検査、型検査、Vitest、build、Playwright を順に実行する。通常のE2Eはビルド済み成果物とインメモリSQLiteを使用する。`mise run build` の後、`mise run e2e` でも実行できる。実行前に開発サーバーを停止する。
 
-独立受け入れテストは両方式共通の外部評価器で実行する。評価担当者は初期セットアップ済みの `evalution-test` を対象リポジトリの隣に配置し、開発サーバーを停止してから次を実行する。
+独立受け入れテストは両方式共通の外部評価器で実行する。評価担当者は初期セットアップ済みの `evaluation-test` を対象リポジトリの隣に配置し、開発サーバーを停止してから次を実行する。
 
 ```sh
 mise exec -- lefthook run acceptance
