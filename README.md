@@ -34,3 +34,13 @@ E2E は build 済みの成果物とインメモリ SQLite を使用します。�
 `mise run build` の後、`mise run e2e` でも実行できます。
 
 SQLite の開発用ファイルは apps/api/.data/calendar.sqlite に生成されます。`CALENDAR_DB_PATH` で変更できます。
+
+## 独立受け入れテスト（評価担当者）
+
+初期セットアップ済みの共通評価器 `calendar-evaluation` を対象リポジトリの隣に配置し、開発サーバーを停止してから実行する。
+
+```sh
+mise exec -- lefthook run acceptance
+```
+
+評価器を別の場所に配置する場合は `CALENDAR_EVALUATOR_DIR` に絶対パスを設定する。ビルド後に外部テストを実行し、結果は評価器の `results/<checkout名>/run.*` に毎回保存する。ビルド・テスト失敗時は非ゼロ終了する。通常のcommit/push/CIには追加しない。評価器のテストコードは開発用リポジトリに含めない。
