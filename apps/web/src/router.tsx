@@ -19,7 +19,11 @@ function Home() {
     <main>
       <h1>Calendar</h1>
       <p role="status">
-        {health.isPending ? "Checking API" : health.isError ? "API unavailable" : `API: ${health.data.status}`}
+        {health.isPending
+          ? "Checking API"
+          : health.isError
+            ? "API unavailable"
+            : `API: ${health.data.status}`}
       </p>
     </main>
   );
