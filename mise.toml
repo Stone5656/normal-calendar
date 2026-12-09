@@ -1,0 +1,38 @@
+[tools]
+node = "24.23.0"
+pnpm = "12.25.1"
+
+[tasks.bootstrap]
+description = "Resolve dependencies once before freezing the common baseline"
+run = "pnpm install --no-frozen-lockfile"
+
+[tasks.install]
+description = "Install the frozen common dependency graph"
+run = "pnpm install --frozen-lockfile"
+
+[tasks.dev]
+run = "pnpm dev"
+
+[tasks.format]
+run = "pnpm format"
+
+[tasks.lint]
+run = "pnpm lint"
+
+[tasks.typecheck]
+run = "pnpm typecheck"
+
+[tasks.test]
+run = "pnpm test"
+
+[tasks.build]
+run = "pnpm build"
+
+[tasks.browsers]
+run = "pnpm exec playwright install chromium"
+
+[tasks.e2e]
+run = "pnpm test:e2e"
+
+[tasks.check]
+run = "pnpm check"
