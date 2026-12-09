@@ -9,3 +9,8 @@ pre-push:
       run: mise run typecheck
     test:
       run: mise run test
+
+acceptance:
+  commands:
+    external-tests:
+      run: mise run acceptance

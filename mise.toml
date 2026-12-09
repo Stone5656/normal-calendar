@@ -41,3 +41,24 @@ run = "pnpm check"
 [tasks.hooks]
 description = "Install Git hooks"
 run = "lefthook install"
+
+[tasks.acceptance]
+description = "Build and run the shared external acceptance tests"
+run = '''
+set -eu
+repo=$(git rev-parse --show-toplevel)
+evaluator=$(cd "${CALENDAR_EVALUATOR_DIR:-$repo/../evalution-test}" && pwd -P)
+if [ ! -f "$evaluator/playwright.config.ts" ] || [ ! -f "$evaluator/package.json" ]; then
+  echo "Calendar evaluator not found: $evaluator" >&2
+  exit 1
+fi
+cd "$repo"
+pnpm build
+result_root="$evaluator/results/$(basename "$repo")"
+mkdir -p "$result_root"
+results=$(mktemp -d "$result_root/run.XXXXXXXX")
+printf 'Acceptance results: %s\n' "$results"
+cd "$evaluator"
+export CALENDAR_REPO="$repo" CALENDAR_RESULTS="$results"
+exec pnpm test
+'''
